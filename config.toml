@@ -1,0 +1,12 @@
+import streamlit as st
+import pandas as pd
+
+def show():
+    st.markdown('<h1 class="hero-title">Analytics Dashboard</h1>', unsafe_allow_html=True)
+    data = {
+        "Metric": ["Translations", "Favorites", "Languages Supported"],
+        "Value": [len(st.session_state.history), len(st.session_state.favorites), 100]
+    }
+    df = pd.DataFrame(data)
+    st.dataframe(df, use_container_width=True)
+    st.bar_chart(df.set_index("Metric"))
